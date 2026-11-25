@@ -1,2 +1,18 @@
-﻿.venv/
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Configuração local (veja os .env.example)
 backend-login/.env
+frontend-login/.env.local
+
+# Bancos SQLite locais
+*.db
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/

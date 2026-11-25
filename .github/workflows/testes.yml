@@ -1,0 +1,49 @@
+# Testes automáticos a cada push / pull request:
+# backend (API com banco SQLite temporário) e frontend (tipos e build).
+name: testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    defaults:
+      run:
+        working-directory: backend-login
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Dependências
+        run: python -m pip install -r requirements-dev.txt
+      - name: Testes
+        run: python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-login
+    env:
+      NEXT_PUBLIC_BASE_URL: http://localhost:8000/api/auth
+      JWT_KEY: chave-de-teste
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend-login/package-lock.json
+      - name: Dependências
+        run: npm ci
+      - name: Checagem de tipos
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build

@@ -1,0 +1,10 @@
+# API de cadastro e login (testado com Python 3.10 a 3.13)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlmodel>=0.0.16
+alembic>=1.13
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1              # o passlib 1.7.4 não funciona com o bcrypt 5
+python-jose[cryptography]>=3.3
+python-dotenv>=1.0
+email-validator>=2.1       # para o EmailStr do pydantic
